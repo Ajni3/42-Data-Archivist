@@ -12,7 +12,7 @@ def main() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     print(f"Accessing file '{filepath}'")
     print("---")
-    erorr=sys.stderr.write("'STDERR'")
+    # erorr = sys.stderr.write("'STDERR'")
     try:
         f: typing.IO = open(filepath, 'r')
         contents: str = f.read()

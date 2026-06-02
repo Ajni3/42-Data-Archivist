@@ -19,15 +19,16 @@ def main() -> None:
         f.close()
     except FileNotFoundError:
         print(f"[STDERR]Error opening file '{filepath}': "
-              f"[Errno 2] No such file or directory: '{filepath}'",file=sys.stderr)
+              f"[Errno 2] No such file or directory: '{filepath}'",
+              file=sys.stderr)
         return
     except PermissionError:
         print(f"[STDERR]Error opening file '{filepath}': "
-              f"[Errno 13] Permission denied: '{filepath}'",file=sys.stderr)
-        
+              f"[Errno 13] Permission denied: '{filepath}'", file=sys.stderr)
+
         return
     except OSError as e:
-        print(f"[STDERR]Error opening file '{filepath}': {e}",file=sys.stderr)
+        print(f"[STDERR]Error opening file '{filepath}': {e}", file=sys.stderr)
         print("Data not saved.")
         return
 
@@ -49,8 +50,8 @@ def main() -> None:
 
     sys.stdout.write("Enter new file name (or empty):")
     sys.stdout.flush()
-    new_file=sys.stdin.readline().strip("\n")
-    
+    new_file = sys.stdin.readline().strip("\n")
+
     if not new_file:
         print("Not saving data.")
         return
@@ -62,7 +63,7 @@ def main() -> None:
         g.write(transformed)
         g.close()
     except OSError as e:
-        print(f"[STDERR]Error opening file '{new_file}': {e}",file=sys.stderr)
+        print(f"[STDERR]Error opening file '{new_file}': {e}", file=sys.stderr)
         print("Data not saved.")
         return
 
